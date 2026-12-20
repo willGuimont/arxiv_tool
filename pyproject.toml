@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "arxiv_tool"
-version = "0.0.1"
+dynamic = ["version"]
 authors = [
     { name = "William Guimont-Martin", email = "william.guimont-martin@norlab.ulaval.ca" },
     { name = "Damien LaRocque", email = "phicoltan@gmail.com" },
@@ -19,6 +19,9 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
+
+[tool.hatch.version]
+path = "src/arxiv_tool/__init__.py"
 
 [project.urls]
 Homepage = "https://github.com/willGuimont/arxiv_tool"
