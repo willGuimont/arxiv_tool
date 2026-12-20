@@ -1,0 +1,55 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{import}
+\usepackage{subfiles}
+\usepackage{tikz}
+\usepackage{styles/custom_macros}
+
+% Multiple graphics search directories (including nested folder)
+\graphicspath{{figures/}{figures/results/}}
+
+% Commented-out missing include that must be ignored by arxiv_tool:
+% \input{sections/deleted_draft}
+
+\title{Automated Preparation of Nested \LaTeX{} Submissions for arXiv}
+
+\author{
+  \IEEEauthorblockN{Alice Researcher\IEEEauthorrefmark{1} and Bob Engineer\IEEEauthorrefmark{2}}
+  \IEEEauthorblockA{\IEEEauthorrefmark{1}Department of Robotics, Example University, \texttt{alice@example.edu}}
+  \IEEEauthorblockA{\IEEEauthorrefmark{2}Systems Lab, Example Institute, \texttt{bob@example.edu}}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Preparing multi-folder \LaTeX{} manuscripts for arXiv often fails due to nested \verb|\input| trees, relative figure paths, filename collisions, and stray comments. This IEEE-formatted example paper exercises every feature of \toolname{} and compiles cleanly both before and after flattening.
+\end{abstract}
+
+\begin{IEEEkeywords}
+arXiv, \LaTeX{}, IEEEtran, reproducible publishing, document compilation.
+\end{IEEEkeywords}
+
+% Top-level dotted filename without .tex suffix
+\input{sections/01.introduction}
+
+% Nested directory input (which itself inputs a deeper file)
+\input{sections/methodology/overview}
+
+% \import + \subimport with folder-relative figures
+\import{sections/experiments/}{exp}
+
+% Standalone subfiles-package section
+\subfile{sections/conclusion}
+
+\section*{Acknowledgments}
+% TODO: add grant number before camera-ready
+The authors thank the open-source \LaTeX{} community \cite{lamport1994latex}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{bib/references}
+
+\end{document}

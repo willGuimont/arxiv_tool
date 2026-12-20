@@ -1,0 +1,12 @@
+\subsection{Pipeline Details}
+\label{sec:details}
+
+When the same figure is referenced multiple times (e.g., an inline thumbnail of Fig.~\ref{fig:arch}: \includegraphics[height=1.2em]{figures/system_arch.png}), \toolname{} resolves all references before moving files so repeated occurrences never fail.
+
+\begin{figure}[t]
+  \centering
+  % Optional ignored image living in its own subdirectory (test with --ignore-img keep_logo.png)
+  \includegraphics[width=0.35\columnwidth]{figures/ignored/Keep_Logo.png}
+  \caption{Logo placed in a dedicated subdirectory to test case-insensitive \texttt{--ignore-img}.}
+  \label{fig:logo}
+\end{figure}

@@ -1,0 +1,9 @@
+\begin{tikzpicture}[node distance=1.8cm, every node/.style={draw, rounded corners, minimum width=1.6cm, minimum height=0.7cm, font=\scriptsize}]
+  \node (src) {Source Tree};
+  \node (fuse) [right of=src, xshift=0.8cm] {Fuse \TeX};
+  \node (figs) [right of=fuse, xshift=0.8cm] {Flatten Figs};
+  \node (tar) [right of=figs, xshift=0.8cm] {arXiv Tarball};
+  \draw[->] (src) -- (fuse);
+  \draw[->] (fuse) -- (figs);
+  \draw[->] (figs) -- (tar);
+\end{tikzpicture}

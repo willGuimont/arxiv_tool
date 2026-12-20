@@ -1,0 +1,23 @@
+\section{Methodology}
+\label{sec:method}
+
+Fig.~\ref{fig:arch} illustrates our processing pipeline, combining a raster architecture diagram with an inline TikZ block diagram (Fig.~\ref{fig:tikz}).
+
+\begin{figure}[t]
+  \centering
+  % Nested braces inside [...] options + underscore in filename
+  \includegraphics[width=0.9\columnwidth, trim={2pt 2pt 2pt 2pt}, clip]{figures/system_arch.png}
+  \caption{System architecture with \texttt{trim=\{...\}} braces inside options.}
+  \label{fig:arch}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  % Non-.tex \input file (.tikz)
+  \input{figures/diagrams/pipeline.tikz}
+  \caption{Inline TikZ diagram included via \texttt{\textbackslash input\{figures/diagrams/pipeline.tikz\}}.}
+  \label{fig:tikz}
+\end{figure}
+
+% Nested \input inside an already-inputted file
+\input{sections/methodology/details}

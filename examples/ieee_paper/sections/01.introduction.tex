@@ -1,0 +1,27 @@
+\section{Introduction}
+\label{sec:intro}
+
+Modern research papers are typically organized into nested directories for sections, figures, bibliographies, and custom style packages \cite{knuth1984texbook,lamport1994latex}. Preparing such repositories for arXiv requires resolving nested includes, flattening figures without collisions, and removing private draft comments while preserving literal percentages such as \metricgain{} or 100\% accuracy % TODO: double-check this draft note!
+and tight% newline-suppressing comment
+ly joined words.
+
+  % Indented commented-out missing figure must be ignored:
+  % \includegraphics[width=\columnwidth]{figures/does_not_exist.png}
+
+% Same-line repeated snippet input (tests duplicate \input and non-greedy regex)
+\noindent\textbf{Status:} \input{macros/badge} and verified again: \input{macros/badge}
+
+\begin{figure}[t]
+  \centering
+  % Extensionless figure with NO [...] optional argument (resolved via \graphicspath)
+  \includegraphics{teaser_fig}
+  \caption{Teaser overview embedded without optional arguments or file extension.}
+  \label{fig:teaser}
+\end{figure}
+
+In code listings, literal percent signs and fake commands must remain untouched, e.g., \verb|% \input{not_real}|:
+\begin{verbatim}
+% verbatim comment kept intact
+\input{nonexistent_in_verbatim}
+\includegraphics{also_nonexistent.png}
+\end{verbatim}

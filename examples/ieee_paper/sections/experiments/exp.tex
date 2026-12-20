@@ -1,0 +1,33 @@
+\section{Experiments}
+\label{sec:experiments}
+
+This section is loaded via \verb|\import{sections/experiments/}{exp}| and references a folder-relative figure (\texttt{exp\_result.png}) as well as colliding filenames from separate nested folders.
+
+\begin{figure}[t]
+  \centering
+  % Relative to sections/experiments/ (rewritten automatically during \import)
+  \includegraphics[width=0.85\columnwidth]{exp_result.png}
+  \caption{Experiment result loaded relative to the \texttt{\textbackslash import} directory.}
+  \label{fig:exp}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  % Two \includegraphics on the SAME line referencing colliding filenames in different subdirs!
+  \includegraphics[width=0.45\columnwidth]{figures/exp_a/plot.png}\hfill\includegraphics[width=0.45\columnwidth]{figures/exp_b/plot.png}
+  \caption{Side-by-side comparison of two distinct \texttt{plot.png} files from \texttt{figures/exp\_a/} and \texttt{figures/exp\_b/} on a single line.}
+  \label{fig:collision}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  % Multiline \includegraphics with a commented bracket inside [...] and extensionless \graphicspath resolution
+  \includegraphics[
+    width=0.85\columnwidth, % [commented bracket inside options]
+  ]{results_plot}
+  \caption{Aggregate curve resolved via \texttt{\textbackslash graphicspath} from \texttt{figures/results/}.}
+  \label{fig:results}
+\end{figure}
+
+% Nested \subimport inside an \import-ed section
+\subimport{ablation/}{table}
